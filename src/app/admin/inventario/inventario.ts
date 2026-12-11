@@ -233,7 +233,7 @@ iniciarEdicionAlmacen(almacenNombre: string) {
       });
       this.ngZone.run(() => {
         const items = docsSnapshot.docs
-          .map(d => ({ id: d.id, ...(d.data() ?? {}) } as Producto))
+          .map(d => ({ ...(d.data() ?? {}), id: d.id } as Producto))
           .sort((a, b) => (a.nombre || '').localeCompare(b.nombre || ''));
         this.productos.set(items);
         this.cargando.set(false);
@@ -376,7 +376,7 @@ iniciarEdicionAlmacen(almacenNombre: string) {
     const p = this.productoAEliminar();
     if (!p?.id) return;
     try {
-      await deleteDoc(doc(this.firestore, `productos/${p.id}`));
+      await deleteDoc(doc(this.firestore, `productos/${p.id.trim()}`));
       await this.cargarProductos();
       this.mostrarMensaje('Producto eliminado.', true);
     } catch (error) {

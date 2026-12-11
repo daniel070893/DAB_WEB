@@ -1,5 +1,5 @@
 export const environment = {
   production: false,
   useFunctionsEmulator: true,
-  version: '1.0.0',
+  version: '1.1.0',
 };
